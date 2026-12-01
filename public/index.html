@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Munay Q'ama · Registro ERC</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <section id="authSection" class="view active">
+    <div class="login-container">
+      <h1>🌿 Munay Q'ama</h1>
+      <p>Cuidando con amor y paciencia</p>
+      <div class="aviso"><strong>AVISO:</strong> Herramienta SOLO para registro. NO reemplaza la consulta médica.</div>
+      <input id="authUser" placeholder="Nombre de usuario" />
+      <input id="authPass" type="password" placeholder="Contraseña" />
+      <button id="btnLogin" class="btn-principal">Iniciar sesión</button>
+      <button id="btnShowRegister" class="btn-secundario">Crear una cuenta nueva</button>
+    </div>
+  </section>
+
+  <!-- REGISTRO -->
+  <section id="registerSection" class="view">
+    <div class="login-container" style="max-width: 500px;">
+      <h1>📝 Registro</h1>
+      
+      <select id="regRole" style="margin-bottom: 20px; font-weight: bold; border: 2px solid var(--primary); padding: 10px; border-radius: 8px; width: 100%;">
+        <option value="cuidador">Soy Cuidador Familiar</option>
+        <option value="enfermero">Soy Enfermero/a (Profesional)</option>
+        <option value="paciente">Soy Paciente</option>
+      </select>
+
+      <input id="regNombre" placeholder="Nombre completo" />
+      <input id="regPass" type="password" placeholder="Contraseña (mín. 6)" />
+      <label style="text-align:left; display:block; font-size:0.85rem; color:#666; margin-top:10px;">Fecha de Nacimiento</label>
+      <input id="regFechaNac" type="date" />
+      
+      <div class="grid-2">
+        <input id="regGenero" placeholder="Género" />
+        <input id="regTelefono" placeholder="Teléfono" />
+      </div>
+      <input id="regEmail" placeholder="Correo electrónico" />
+      <input id="regCiudad" placeholder="Ciudad / Zona donde reside" />
+
+      <!-- CAMPOS ENFERMERO -->
+      <div id="camposEnfermero" style="display:none;">
+        <input id="regMatricula" placeholder="Matrícula Profesional (Opcional)" />
+        <select id="regEspecialidad">
+          <option value="">Especialidad (Opcional)</option>
+          <option value="Nefrología">Nefrología</option>
+          <option value="Cuidados Intensivos">Cuidados Intensivos</option>
+          <option value="Clínica General">Clínica General</option>
+        </select>
+        <input id="regExperiencia" type="number" placeholder="Años de experiencia" />
+        <input id="regInstitucion" placeholder="Lugar de trabajo (Hospital o Casa Particular)" />
+      </div>
+
+      <!-- CAMPOS CUIDADOR -->
+      <div id="camposCuidador" style="display:none;">
+        <input id="regParentesco" placeholder="Parentesco con el paciente (Ej: Hijo/a)" />
+        <input id="regTiempoCuidado" placeholder="¿Hace cuánto tiempo lo cuida?" />
+      </div>
+
+      <!-- CAMPOS PACIENTE -->
+      <div id="camposPaciente" style="display:none;">
+        <input id="regProfesionPaciente" placeholder="Ocupación / Profesión" />
+        <input id="regAlergias" placeholder="Alergias conocidas (Ej: Penicilina, ninguna)" />
+        <input id="regDoctorNombre" placeholder="Nombre del Nefrólogo / Doctor" />
+        <input id="regDoctorTel" placeholder="Teléfono del Doctor" />
+      </div>
+
+      <button id="btnRegisterSubmit" class="btn-principal" style="margin-top:20px;">Registrarme</button>
+      <button id="btnShowLogin" class="btn-secundario" style="margin-top:10px;">Volver al Login</button>
+      <p id="regMsg" style="margin-top: 10px; font-weight: bold; color: var(--primary);"></p>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <div id="appContainer" style="display: none;">
+    <header class="app-header">
+      <h1>🌿 Munay Q'ama</h1>
+      <div id="selectorPacientes" class="selector-paciente">
+        <label>Paciente:</label>
+        <select id="selectPaciente"></select>
+      </div>
+    </header>
+
+    <section id="view-registro" class="view active">
+      <div class="card" id="registroInicialCard" style="display: none; border: 2px solid var(--primary);">
+        <h2>🌟 Primer Registro Clínico</h2>
+        <div class="grid-2">
+          <input type="text" id="initPa" placeholder="Presión (120/80)" />
+          <input type="number" id="initPeso" step="0.1" placeholder="Peso (kg)" />
+          <input type="number" id="initTemp" step="0.1" placeholder="Temp (°C)" />
+          <input type="number" id="initTalla" placeholder="Talla (cm)" />
+          <input type="number" id="initFc" placeholder="Frec. Cardíaca" />
+          <input type="number" id="initGlucosa" placeholder="Glucosa" />
+        </div>
+        <button id="btnGuardarInicial" class="btn-principal" style="margin-top:10px;">Guardar Registro Inicial</button>
+      </div>
+
+      <div class="card" id="formularioCuidador">
+        <h2>📝 Registro Clínico Diario</h2>
+        <form id="formRegistro">
+          <input type="date" id="fecha" required />
+          <fieldset>
+            <legend>🩺 Signos Vitales</legend>
+            <div class="grid-2">
+              <input type="text" id="pa" placeholder="Presión (120/80)" />
+              <input type="number" id="peso" step="0.1" placeholder="Peso (kg)" />
+              <input type="number" id="temp" step="0.1" placeholder="Temp (°C)" />
+              <input type="number" id="talla" placeholder="Talla (cm)" />
+              <input type="number" id="fc" placeholder="Frec. Cardíaca" />
+              <input type="number" id="glucosa" placeholder="Glucosa" />
+              <input type="number" id="orina" placeholder="Orina (ml)" />
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>🤒 Síntomas</legend>
+            <div class="sintomas" id="sintomasEstandar">
+              <label><input type="checkbox" value="hinchazon" /> Hinchazón</label>
+              <label><input type="checkbox" value="mareo" /> Mareo</label>
+              <label><input type="checkbox" value="nausea" /> Náusea</label>
+              <label><input type="checkbox" value="fatiga" /> Cansancio</label>
+            </div>
+            <div id="contenedorSintomasCustom" class="sintomas"></div>
+            <input type="text" id="otrosSintomas" placeholder="Otros síntomas..." />
+          </fieldset>
+          <button type="submit" class="btn-principal">💾 Guardar Registro</button>
+        </form>
+      </div>
+
+      <div class="card" id="formularioPaciente" style="display: none;">
+        <h2>🤒 ¿Cómo te sientes hoy?</h2>
+        <textarea id="sintomaPaciente" rows="3" placeholder="Reporta cualquier molestia..." style="margin-bottom: 10px;"></textarea>
+        <button id="btnReportarSintoma" class="btn-principal" style="background: #E57373;">📢 Reportar Síntoma</button>
+      </div>
+
+      <div class="card" id="tarjetaMisSintomas" style="display: none;">
+        <h2>📋 Mis Reportes</h2>
+        <div id="listaMisSintomas"></div>
+      </div>
+    </section>
+
+    <section id="view-historial" class="view">
+      <div class="card" id="bandejaSintomas" style="display: none; border-left: 4px solid #E57373;">
+        <h2>🚨 Síntomas Reportados</h2>
+        <div id="listaSintomasPendientes"></div>
+      </div>
+      <div class="card">
+        <h2>📋 Historial Médico</h2>
+        <div class="tabla-wrapper">
+          <table id="tablaHistorial">
+            <thead><tr><th>Fecha</th><th>Signos Vitales</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-medicinas" class="view">
+      <div class="card"><h2>🔔 Recordatorios</h2><p>En desarrollo.</p></div>
+    </section>
+
+    <section id="view-ajustes" class="view">
+      <div class="card" id="crearPacienteSection" style="display: none;">
+        <h2>👤 Dar de Alta a un Paciente</h2>
+        <input type="text" id="nuevoPacienteNombre" placeholder="Nombre completo" />
+        <input type="date" id="nuevoPacienteFecha" />
+        <input type="text" id="nuevoPacienteGenero" placeholder="Género" />
+        <input type="text" id="nuevoPacienteTel" placeholder="Teléfono" />
+        <input type="email" id="nuevoPacienteEmail" placeholder="Correo" />
+        <input type="text" id="nuevoPacienteProfesion" placeholder="Ocupación del paciente" />
+        <input type="text" id="nuevoPacienteDoc" placeholder="Nombre del Doctor" />
+        <input type="text" id="nuevoPacienteDocTel" placeholder="Teléfono del Doctor" />
+        <input type="password" id="nuevoPacientePass" placeholder="Contraseña temporal" />
+        <button id="btnCrearPaciente" class="btn-principal">Registrar Paciente</button>
+      </div>
+
+      <div class="card" id="sintomasCustomSection" style="display: none;">
+        <h2>⚙️ Personalizar Síntomas</h2>
+        <div class="fila-med">
+          <input type="text" id="nuevoSintomaCustom" placeholder="Nuevo síntoma" />
+          <button id="btnAgregarSintomaCustom" class="btn-secundario">+</button>
+        </div>
+        <div id="listaSintomasCustom"></div>
+      </div>
+
+      <div class="card" id="guiaInteractivaCard">
+        <h2>🩺 Guía de Presión</h2>
+        <div class="guia-container" id="guiaContenido"></div>
+        <div class="guia-controles">
+          <button id="btnGuiaPrev" class="btn-secundario" style="width:auto;">⬅</button>
+          <span id="guiaProgreso" style="font-weight:bold;">1 / 5</span>
+          <button id="btnGuiaNext" class="btn-principal" style="width:auto;">➡</button>
+        </div>
+      </div>
+
+      <div class="card"><button id="btnLogout" class="btn-peligro">Cerrar Sesión</button></div>
+    </section>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-target="view-registro">📝<br>Registro</button>
+      <button class="nav-btn" data-target="view-historial">📋<br>Historial</button>
+      <button class="nav-btn" data-target="view-medicinas">💊<br>Medicinas</button>
+      <button class="nav-btn" data-target="view-ajustes">⚙️<br>Ajustes</button>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
